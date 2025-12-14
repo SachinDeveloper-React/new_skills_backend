@@ -1,0 +1,171 @@
+# # services:
+# #   kafka-broker-1:
+# #     image: bitnami/kafka:latest
+# #     container_name: kafka-broker-1
+# #     environment:
+# #       KAFKA_ENABLE_KRAFT: "yes"
+# #       KAFKA_CFG_NODE_ID: 1
+# #       KAFKA_CFG_PROCESS_ROLES: broker,controller
+# #       KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://0.0.0.0:9094
+# #       KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://kafka-broker-1:9092,EXTERNAL://localhost:9094
+# #       KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 1@kafka-broker-1:9093,2@kafka-broker-2:9093,3@kafka-broker-3:9093
+# #       KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+# #       KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
+# #       KAFKA_CFG_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+# #       KAFKA_KRAFT_CLUSTER_ID: 7Dvn0OLMQo-bg4qmCmflVg
+# #       ALLOW_PLAINTEXT_LISTENER: "yes"
+# #     ports:
+# #       - "9094:9094"
+# #     networks:
+# #       - kafka-network
+# #   kafka-broker-2:
+# #     image: bitnami/kafka:latest
+# #     container_name: kafka-broker-2
+# #     environment:
+# #       KAFKA_ENABLE_KRAFT: "yes"
+# #       KAFKA_CFG_NODE_ID: 2
+# #       KAFKA_CFG_PROCESS_ROLES: broker,controller
+# #       KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://0.0.0.0:9095
+# #       KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://kafka-broker-2:9092,EXTERNAL://localhost:9095
+# #       KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 1@kafka-broker-1:9093,2@kafka-broker-2:9093,3@kafka-broker-3:9093
+# #       KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+# #       KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
+# #       KAFKA_CFG_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+# #       KAFKA_KRAFT_CLUSTER_ID: 7Dvn0OLMQo-bg4qmCmflVg
+# #       ALLOW_PLAINTEXT_LISTENER: "yes"
+# #     ports:
+# #       - "9095:9095"
+# #     networks:
+# #       - kafka-network
+# #   kafka-broker-3:
+# #     image: bitnami/kafka:latest
+# #     container_name: kafka-broker-3
+# #     environment:
+# #       KAFKA_ENABLE_KRAFT: "yes"
+# #       KAFKA_CFG_NODE_ID: 3
+# #       KAFKA_CFG_PROCESS_ROLES: broker,controller
+# #       KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://0.0.0.0:9096
+# #       KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://kafka-broker-3:9092,EXTERNAL://localhost:9096
+# #       KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 1@kafka-broker-1:9093,2@kafka-broker-2:9093,3@kafka-broker-3:9093
+# #       KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+# #       KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
+# #       KAFKA_CFG_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+# #       KAFKA_KRAFT_CLUSTER_ID: 7Dvn0OLMQo-bg4qmCmflVg
+# #       ALLOW_PLAINTEXT_LISTENER: "yes"
+# #     ports:
+# #       - "9096:9096"
+# #     networks:
+# #       - kafka-network
+# #   kafka-ui:
+# #     image: provectuslabs/kafka-ui:latest
+# #     container_name: kafka-ui
+# #     environment:
+# #       KAFKA_CLUSTERS_0_NAME: local-cluster
+# #       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092
+# #       KAFKA_CLUSTERS_0_READONLY: false
+# #       KAFKA_CLUSTERS_0_TOPIC_AUTO_CREATE: true
+# #     ports:
+# #       - "8080:8080"
+# #     depends_on:
+# #       - kafka-broker-1
+# #       - kafka-broker-2
+# #       - kafka-broker-3
+# #     networks:
+# #       - kafka-network
+
+# # networks:
+# #   kafka-network:
+# #     driver: bridge
+
+# services:
+#   kafka-1:
+#     image: confluentinc/cp-kafka:7.5.0
+#     container_name: kafka-1
+#     hostname: kafka-1
+#     ports:
+#       - "9094:9094"
+#     environment:
+#       KAFKA_NODE_ID: 1
+#       KAFKA_PROCESS_ROLES: broker,controller
+#       KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://0.0.0.0:9094
+#       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-1:9092,EXTERNAL://localhost:9094
+#       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+#       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+#       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-1:9093,2@kafka-2:9093
+#       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+#       CLUSTER_ID: "DeapyLTLQcCrPu3Kt_zCJg"
+
+#   kafka-2:
+#     image: confluentinc/cp-kafka:7.5.0
+#     container_name: kafka-2
+#     hostname: kafka-2
+#     ports:
+#       - "9095:9095"
+#     environment:
+#       KAFKA_NODE_ID: 2
+#       KAFKA_PROCESS_ROLES: broker,controller
+#       KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://0.0.0.0:9095
+#       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-2:9092,EXTERNAL://localhost:9095
+#       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+#       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+#       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-1:9093,2@kafka-2:9093
+#       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+#       CLUSTER_ID: "DeapyLTLQcCrPu3Kt_zCJg"
+
+#   kafka-ui:
+#     image: provectuslabs/kafka-ui:latest
+#     ports:
+#       - "8080:8080"
+#     environment:
+#       KAFKA_CLUSTERS_0_NAME: new_skills
+#       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-1:9092,kafka-2:9092
+
+
+version: "3.8"
+
+services:
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    hostname: kafka
+    ports:
+      - "9094:9094"
+    environment:
+      # ---------- KRaft ----------
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: controller,broker
+
+      # ---------- Listeners ----------
+      KAFKA_LISTENERS: CONTROLLER://kafka:9093,INTERNAL://kafka:9092,EXTERNAL://0.0.0.0:9094
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:9094
+
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+
+      # ---------- Controller ----------
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+
+      # ---------- Broker ----------
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+
+      # ---------- Cluster ----------
+      CLUSTER_ID: DeapyLTLQcCrPu3Kt_zCJg
+
+      # ---------- Dev ----------
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    depends_on:
+      - kafka
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: new-skill-institute
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_READONLY: false

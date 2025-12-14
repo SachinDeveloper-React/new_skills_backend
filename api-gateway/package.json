@@ -1,0 +1,33 @@
+{
+  "name": "api-gateway",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "tc-dev": "concurrently -k -n \"AUTH,CATEGORY,GATEWAY\" -c \"blue,green,yellow\" \"ts-node-dev --respawn --transpile-only --prefer-ts-exts --project ../auth-service/tsconfig.json ../auth-service/src/server.ts\" \"ts-node-dev --respawn --transpile-only --prefer-ts-exts --project ../categories-service/tsconfig.json ../categories-service/src/server.ts\" \"ts-node-dev --respawn --transpile-only --prefer-ts-exts --project ./tsconfig.json ./app.ts\"",
+    "tc-auth": "concurrently -k -n \"AUTH,GATEWAY\" -c \"blue,yellow\" \"ts-node-dev --respawn --transpile-only --prefer-ts-exts --project ../auth-service/tsconfig.json ../auth-service/src/server.ts\" \"ts-node-dev --respawn --transpile-only --prefer-ts-exts --project ./tsconfig.json ./app.ts\"",
+    "tc-categories": "concurrently -k -n \"CATEGORY,GATEWAY\" -c \"green,yellow\" \"ts-node-dev --respawn --transpile-only --prefer-ts-exts --project ../categories-service/tsconfig.json ../categories-service/src/server.ts\" \"ts-node-dev --respawn --transpile-only --prefer-ts-exts --project ./tsconfig.json ./app.ts\"",
+    "dev": "concurrently -k -n \"AUTH,CATEGORY,GATEWAY\" -c \"blue,green,yellow\" \"tsx ../auth-service/src/server.ts\" \"tsx ../categories-service/src/server.ts\" \"tsx ./app.ts\"",
+    "auth": "concurrently -k -n \"AUTH,GATEWAY\" -c \"blue,yellow\" \"tsx ../auth-service/src/server.ts\" \"tsx ./app.ts\"",
+    "categories": "concurrently -k -n \"CATEGORY,GATEWAY\" -c \"green,yellow\" \"tsx ../categories-service/src/server.ts\" \"tsx ./app.ts\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "http-proxy": "^1.18.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/http-proxy": "^1.17.17",
+    "concurrently": "^9.2.1",
+    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
