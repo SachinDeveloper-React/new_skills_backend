@@ -32,4 +32,23 @@ export class CategoryController {
     await categoryService.deleteCategory(req.params.id);
     res.json({ message: "Deleted successfully" });
   }
+    async createSubCategory(req: Request, res: Response) {
+    const result = await categoryService.createSubCategory(req.body);
+    res.status(201).json({
+      message: "SubCategory created",
+      data: result,
+    });
+  }
+
+  async getSubCategories(req: Request, res: Response) {
+    const subCategories = await categoryService.getSubCategories(
+      req.params.categoryId
+    );
+    res.json({ data: subCategories });
+  }
+
+  async deleteSubCategory(req: Request, res: Response) {
+    await categoryService.deleteSubCategory(req.params.id);
+    res.json({ message: "SubCategory deleted successfully" });
+  }
 }

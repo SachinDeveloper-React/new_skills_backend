@@ -8,6 +8,13 @@ export const createCategorySchema = Joi.object({
   description: Joi.string().optional(),
 });
 
+export const createSubCategorySchema = Joi.object({
+  category: Joi.string().required(),
+  name: Joi.string().required(),
+  slug: Joi.string().required(),
+});
+
+
 export const updateCategorySchema = Joi.object({
   name: Joi.string().optional(),
   slug: Joi.string().optional(),

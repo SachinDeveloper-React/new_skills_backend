@@ -12,3 +12,5 @@ export interface IUser {
   createdBy?: string;
   updatedBy?: string;
 }
+
+export type Role = "admin" | "instructor" | "student";

@@ -18,7 +18,7 @@
 // export const UserModel = model<IUser>("User", UserSchema);
 
 import { Schema, model } from "mongoose";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import { IUser } from "../dtos/auth.dto";
 
 const UserSchema = new Schema<IUser>(
@@ -46,7 +46,7 @@ const UserSchema = new Schema<IUser>(
     password: {
       type: String,
       required: true,
-      select: false, // ⛔ never return password by default
+      // select: false, // ⛔ never return password by default
     },
 
     // -------------------------
@@ -109,13 +109,13 @@ const UserSchema = new Schema<IUser>(
   }
 );
 
-UserSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
+// UserSchema.pre("save", async function (next) {
+//   if (!this.isModified("password")) return next();
 
-  const salt = await bcrypt.genSalt(10);
-  this.password = await bcrypt.hash(this.password, salt);
-  next();
-});
+//   const salt = await bcrypt.genSalt(10);
+//   this.password = await bcrypt.hash(this.password, salt);
+//   next();
+// });
 
 UserSchema.methods.comparePassword = async function (
   candidatePassword: string

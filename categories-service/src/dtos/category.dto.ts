@@ -6,6 +6,12 @@ export interface CreateCategoryDTO {
   description?: string;
 }
 
+export interface CreateSubCategoryDTO {
+  category: string;
+  name: string;
+  slug: string;
+}
+
 export interface UpdateCategoryDTO {
   name?: string;
   slug?: string;
